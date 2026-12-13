@@ -1,0 +1,23 @@
+name: Deploy Multiplicadog to Firebase
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Recuperer le jeu
+        uses: actions/checkout@v4
+
+      - name: Publier sur Firebase
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_MULTIPLICADOG }}
+          channelId: live
+          projectId: multiplicadog-4dbf2
